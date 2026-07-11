@@ -2,7 +2,7 @@
 
 [stackchan-ruby-server](https://github.com/C4N4242/stackchan-ruby-server) が使う推論
 バックエンド(Ollama / faster-whisper)を、Tailscaleネットワーク上の別マシン
-((redacted host), AMD Radeon RX 9070 XT / ROCm)で動かすためのdocker-compose構成。
+(AMD Radeon RX 9070 XT / ROCm搭載機)で動かすためのdocker-compose構成。
 
 ラップトップ単体でOllama/faster-whisperをGPU実行すると電力ブラウンアウトが発生したため、
 推論だけをこのマシンに逃がしている。`stackchan-ruby-server`の`api`サービス
