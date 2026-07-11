@@ -1,4 +1,7 @@
 services:
+  # ポート公開に使っている 100.100.100.100 はダミー値です。
+  # 実際にデプロイする際は、このホスト自身のTailscale IP(`tailscale ip -4`)に
+  # 書き換えてください。
   ollama:
     image: ollama/ollama:rocm
     container_name: stackchan-ollama
@@ -11,7 +14,7 @@ services:
     security_opt:
       - seccomp=unconfined
     ports:
-      - "100.124.115.53:11434:11434"
+      - "100.100.100.100:11434:11434"
     volumes:
       - ollama_data:/root/.ollama
     restart: unless-stopped
@@ -20,7 +23,7 @@ services:
     image: fedirz/faster-whisper-server:latest-cpu
     container_name: stackchan-whisper
     ports:
-      - "100.124.115.53:8178:8000"
+      - "100.100.100.100:8178:8000"
     environment:
       - WHISPER__MODEL=medium
       - WHISPER__INFERENCE_DEVICE=cpu

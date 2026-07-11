@@ -13,8 +13,9 @@
 - `ollama`: `ollama/ollama:rocm`イメージ。gfx1201(RDNA4)をネイティブサポートしているため
   `HSA_OVERRIDE_GFX_VERSION`は不要
 - `faster-whisper`: `fedirz/faster-whisper-server:latest-cpu`でCPU推論
-- 両サービスとも`100.124.115.53`(Tailscale IP)にバインドしてポート公開。ラップトップからは
-  Tailscale経由でのみアクセス可能(パブリックインターネットには公開されない)
+- 両サービスとも、このホスト自身のTailscale IPにバインドしてポート公開。ラップトップからは
+  Tailscale経由でのみアクセス可能(パブリックインターネットには公開されない)。
+  以下`100.100.100.100`は例示用のダミー値なので、実際のIPに置き換えること
 
 ## 使い方(How to Use)
 
@@ -39,8 +40,8 @@ docker exec stackchan-ollama ollama pull qwen3.5:9b
 ### 動作確認
 
 ```sh
-curl http://100.124.115.53:11434/          # "Ollama is running"
-curl http://100.124.115.53:8178/health     # "OK"
+curl http://100.100.100.100:11434/          # "Ollama is running"
+curl http://100.100.100.100:8178/health     # "OK"
 ```
 
 ### `stackchan-ruby-server`側の設定
@@ -48,8 +49,8 @@ curl http://100.124.115.53:8178/health     # "OK"
 `.env`で以下のように向ける:
 
 ```
-OLLAMA_URL=http://100.124.115.53:11434
-WHISPER_URL=http://100.124.115.53:8178
+OLLAMA_URL=http://100.100.100.100:11434
+WHISPER_URL=http://100.100.100.100:8178
 ```
 
 ## 開発者向け情報
